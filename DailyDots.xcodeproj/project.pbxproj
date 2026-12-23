@@ -1,0 +1,347 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		000000000000000000000100 = {
+			isa = PBXFileReference;
+			path = DailyDotsApp.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000101 = {
+			isa = PBXFileReference;
+			path = HistoryView.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000102 = {
+			isa = PBXFileReference;
+			path = Planner.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000103 = {
+			isa = PBXFileReference;
+			path = PlannerStore.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000104 = {
+			isa = PBXFileReference;
+			path = TodayWidget.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000105 = {
+			isa = PBXFileReference;
+			path = "App-Info.plist";
+			lastKnownFileType = text.plist.xml;
+			sourceTree = "<group>";
+		};
+		000000000000000000000106 = {
+			isa = PBXGroup;
+			children = (000000000000000000000100, 000000000000000000000101, 000000000000000000000105,);
+			sourceTree = "<group>";
+			path = App;
+		};
+		000000000000000000000107 = {
+			isa = PBXFileReference;
+			path = DailyDots.entitlements;
+			lastKnownFileType = text.plist.entitlements;
+			sourceTree = "<group>";
+		};
+		000000000000000000000108 = {
+			isa = PBXGroup;
+			children = (000000000000000000000102, 000000000000000000000103, 000000000000000000000107,);
+			sourceTree = "<group>";
+			path = Shared;
+		};
+		000000000000000000000109 = {
+			isa = PBXFileReference;
+			path = "Widget-Info.plist";
+			lastKnownFileType = text.plist.xml;
+			sourceTree = "<group>";
+		};
+		00000000000000000000010A = {
+			isa = PBXGroup;
+			children = (000000000000000000000104, 000000000000000000000109,);
+			sourceTree = "<group>";
+			path = Widget;
+		};
+		00000000000000000000010B = {
+			isa = PBXFileReference;
+			path = DailyDots.app;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00000000000000000000010C = {
+			isa = PBXFileReference;
+			path = DailyDotsWidget.appex;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		00000000000000000000010D = {
+			isa = PBXGroup;
+			children = (00000000000000000000010B, 00000000000000000000010C,);
+			sourceTree = "<group>";
+			name = Products;
+		};
+		00000000000000000000010E = {
+			isa = PBXGroup;
+			children = (000000000000000000000106, 00000000000000000000010A, 000000000000000000000108, 00000000000000000000010D,);
+			sourceTree = "<group>";
+		};
+		00000000000000000000010F = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = macosx;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SWIFT_VERSION = 5.0;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				MARKETING_VERSION = 0.1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				PLANNER_APP_GROUP = "$(DEVELOPMENT_TEAM).com.dailydots.planner";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+		};
+		000000000000000000000110 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = macosx;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SWIFT_VERSION = 5.0;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				MARKETING_VERSION = 0.1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				PLANNER_APP_GROUP = "$(DEVELOPMENT_TEAM).com.dailydots.planner";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+		};
+		000000000000000000000111 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (00000000000000000000010F, 000000000000000000000110,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		000000000000000000000112 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Shared/DailyDots.entitlements;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = "App/App-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dailydots.planner;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks",);
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+		};
+		000000000000000000000113 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Shared/DailyDots.entitlements;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = "App/App-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dailydots.planner;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks",);
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+		};
+		000000000000000000000114 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (000000000000000000000112, 000000000000000000000113,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		000000000000000000000115 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Shared/DailyDots.entitlements;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = "Widget/Widget-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dailydots.planner.widget;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@executable_path/../../../../Frameworks",);
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+		};
+		000000000000000000000116 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Shared/DailyDots.entitlements;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				INFOPLIST_FILE = "Widget/Widget-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dailydots.planner.widget;
+				SKIP_INSTALL = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", "@executable_path/../../../../Frameworks",);
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+		};
+		000000000000000000000117 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (000000000000000000000115, 000000000000000000000116,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		000000000000000000000118 = {
+			isa = PBXProject;
+			attributes = {
+			};
+			buildConfigurationList = 000000000000000000000111;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			knownRegions = (en, Base,);
+			mainGroup = 00000000000000000000010E;
+			productRefGroup = 00000000000000000000010D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (00000000000000000000012B, 00000000000000000000011F,);
+		};
+		000000000000000000000119 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000104;
+		};
+		00000000000000000000011A = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000102;
+		};
+		00000000000000000000011B = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000103;
+		};
+		00000000000000000000011C = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (000000000000000000000119, 00000000000000000000011A, 00000000000000000000011B,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000011D = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000011E = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000011F = {
+			isa = PBXNativeTarget;
+			name = DailyDotsWidget;
+			productName = DailyDotsWidget;
+			buildConfigurationList = 000000000000000000000117;
+			buildPhases = (00000000000000000000011C, 00000000000000000000011D, 00000000000000000000011E,);
+			buildRules = ();
+			dependencies = ();
+			productReference = 00000000000000000000010C;
+			productType = "com.apple.product-type.app-extension";
+		};
+		000000000000000000000120 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000118;
+			proxyType = 1;
+			remoteGlobalIDString = 00000000000000000000011F;
+			remoteInfo = DailyDotsWidget;
+		};
+		000000000000000000000121 = {
+			isa = PBXTargetDependency;
+			target = 00000000000000000000011F;
+			targetProxy = 000000000000000000000120;
+		};
+		000000000000000000000122 = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000010C;
+			settings = {
+				ATTRIBUTES = (RemoveHeadersOnCopy,);
+			};
+		};
+		000000000000000000000123 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (000000000000000000000122,);
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			name = "Embed App Extensions";
+		};
+		000000000000000000000124 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000100;
+		};
+		000000000000000000000125 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000101;
+		};
+		000000000000000000000126 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000102;
+		};
+		000000000000000000000127 = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000103;
+		};
+		000000000000000000000128 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (000000000000000000000124, 000000000000000000000125, 000000000000000000000126, 000000000000000000000127,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000129 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000012A = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000012B = {
+			isa = PBXNativeTarget;
+			name = DailyDots;
+			productName = DailyDots;
+			buildConfigurationList = 000000000000000000000114;
+			buildPhases = (000000000000000000000128, 000000000000000000000129, 00000000000000000000012A, 000000000000000000000123,);
+			buildRules = ();
+			dependencies = (000000000000000000000121,);
+			productReference = 00000000000000000000010B;
+			productType = "com.apple.product-type.application";
+		};
+	};
+	rootObject = 000000000000000000000118;
+}
