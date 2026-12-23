@@ -20,11 +20,22 @@ struct MonthlyReminder: Codable, Identifiable {
     var starts: Date
 }
 
+struct OneTimeReminder: Codable, Identifiable {
+    var id = UUID()
+    var title: String
+    var date: DateComponents
+
+    var taskID: String { "once/" + id.uuidString }
+}
+
 struct Planner: Codable {
     var habits = [Habit(name: "Exercise"), Habit(name: "Music")]
     var tasks: [TaskItem] = []
     var reminders: [MonthlyReminder] = []
     var completedReminders: Set<String> = []
+    // Optional keys allow data saved by the first version to decode.
+    private(set) var oneTimeReminders: [OneTimeReminder]?
+    private var dismissedMonthlyOccurrences: Set<String>?
 
     static func dayKey(_ date: Date, calendar: Calendar) -> String {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
@@ -49,11 +60,48 @@ struct Planner: Codable {
         }
     }
 
+    mutating func addOneTimeReminder(title: String, on date: Date) {
+        let day = Self.calendar.dateComponents([.year, .month, .day], from: date)
+        oneTimeReminders = (oneTimeReminders ?? []) + [OneTimeReminder(title: title, date: day)]
+    }
+
+    mutating func removeOneTimeReminder(_ reminder: OneTimeReminder) {
+        oneTimeReminders?.removeAll { $0.id == reminder.id }
+        completedReminders.remove(reminder.taskID)
+    }
+
+    mutating func removeMonthlyReminder(_ reminder: MonthlyReminder) {
+        reminders.removeAll { $0.id == reminder.id }
+        let prefix = reminder.id.uuidString + "/"
+        completedReminders = completedReminders.filter { !$0.hasPrefix(prefix) }
+        dismissedMonthlyOccurrences = dismissedMonthlyOccurrences?.filter { !$0.hasPrefix(prefix) }
+    }
+
+    mutating func deleteTask(_ id: String, on date: Date) {
+        if let reminder = oneTimeReminders?.first(where: { $0.taskID == id }) {
+            removeOneTimeReminder(reminder)
+        } else if let index = tasks.firstIndex(where: { $0.id == id }) {
+            tasks.remove(at: index)
+        } else if items(on: date).contains(where: { $0.id == id }) {
+            var dismissed = dismissedMonthlyOccurrences ?? []
+            dismissed.insert(id)
+            dismissedMonthlyOccurrences = dismissed
+            completedReminders.remove(id)
+        }
+    }
+
     func items(on date: Date, calendar: Calendar = Self.calendar) -> [TaskItem] {
         let today = calendar.startOfDay(for: date)
         var items = tasks.filter {
             let due = calendar.startOfDay(for: $0.due)
             return due == today || (due < today && !$0.done)
+        }
+        for reminder in oneTimeReminders ?? [] {
+            guard let due = calendar.date(from: reminder.date), due <= today else { continue }
+            let done = completedReminders.contains(reminder.taskID)
+            if !done || due == today {
+                items.append(TaskItem(id: reminder.taskID, title: reminder.title, due: due, done: done))
+            }
         }
         for rule in reminders {
             guard (1...31).contains(rule.day),
@@ -67,7 +115,7 @@ struct Planner: Codable {
                 if due >= firstDay && due <= today {
                     let id = rule.id.uuidString + "/" + Self.dayKey(due, calendar: calendar)
                     let done = completedReminders.contains(id)
-                    if !done || due == today {
+                    if dismissedMonthlyOccurrences?.contains(id) != true && (!done || due == today) {
                         items.append(TaskItem(id: id, title: rule.title, due: due, done: done))
                     }
                 }

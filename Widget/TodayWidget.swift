@@ -62,47 +62,129 @@ struct TodayWidgetView: View {
     let entry: TodayEntry
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            HStack {
-                Text("Today").font(.headline)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                Text("Today")
+                    .font(.headline.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
+                Text(entry.date, format: .dateTime.weekday(.abbreviated).month(.abbreviated).day())
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 if let url = URL(string: "dailydots://today") {
-                    Link(destination: url) { Image(systemName: "plus.circle") }
-                        .accessibilityLabel("Add a task")
+                    Link(destination: url) {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.system(size: 19))
+                            .foregroundStyle(Color.accentColor)
+                            .widgetAccentable()
+                    }
+                    .accessibilityLabel("Add a task")
                 }
             }
+
+            Divider()
+
             if let planner = entry.planner {
-                let day = Planner.dayKey(entry.date, calendar: Planner.calendar)
-                HStack {
-                    ForEach(planner.habits.prefix(4)) { habit in
-                        let checked = habit.checkIns.contains(day)
-                        Button(intent: ToggleHabitIntent(id: habit.id)) {
-                            VStack(spacing: 2) {
-                                Image(systemName: checked ? "checkmark.circle.fill" : "circle")
-                                Text(habit.name).font(.caption2).lineLimit(1)
-                            }
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(habit.name)
-                        .accessibilityValue(checked ? "Checked in" : "Unchecked")
-                    }
-                }
-                let pending = planner.items(on: entry.date).filter { !$0.done }
-                if pending.isEmpty {
-                    Text("No open tasks").font(.caption).foregroundStyle(.secondary)
-                }
-                ForEach(pending.prefix(3)) { task in
-                    Button(intent: CompleteTaskIntent(id: task.id)) {
-                        Label(task.title, systemImage: "circle").lineLimit(1).font(.caption)
-                    }
-                    .buttonStyle(.plain)
+                HStack(alignment: .top, spacing: 10) {
+                    habits(planner)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Divider()
+                    tasks(planner)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } else {
-                Text("Open DailyDots to check shared storage.").font(.caption)
+                Text("Open DailyDots to check shared storage.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
         }
         .containerBackground(.fill.tertiary, for: .widget)
+    }
+
+    private func habits(_ planner: Planner) -> some View {
+        let day = Planner.dayKey(entry.date, calendar: Planner.calendar)
+        let checkedCount = planner.habits.filter { $0.checkIns.contains(day) }.count
+
+        return VStack(alignment: .leading, spacing: 4) {
+            sectionHeading("Habits", systemImage: "circle.grid.3x3.fill",
+                           detail: planner.habits.isEmpty ? nil : "\(checkedCount)/\(planner.habits.count)")
+            if planner.habits.isEmpty {
+                Text("No habits")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(planner.habits.prefix(4)) { habit in
+                let checked = habit.checkIns.contains(day)
+                Button(intent: ToggleHabitIntent(id: habit.id)) {
+                    HStack(spacing: 6) {
+                        Image(systemName: checked ? "checkmark.circle.fill" : "circle")
+                            .font(.system(size: 13))
+                            .foregroundStyle(checked ? Color.accentColor : Color.secondary)
+                            .widgetAccentable(checked)
+                            .frame(width: 15)
+                        Text(habit.name)
+                            .font(.caption)
+                            .lineLimit(1)
+                        Spacer(minLength: 0)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(habit.name)
+                .accessibilityValue(checked ? "Checked in" : "Not checked in")
+            }
+        }
+    }
+
+    private func tasks(_ planner: Planner) -> some View {
+        let pending = planner.items(on: entry.date).filter { !$0.done }
+
+        return VStack(alignment: .leading, spacing: 4) {
+            sectionHeading("To-do", systemImage: "checklist",
+                           detail: pending.isEmpty ? nil : "\(pending.count) open")
+            if pending.isEmpty {
+                Text("No open tasks")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            ForEach(pending.prefix(3)) { task in
+                Button(intent: CompleteTaskIntent(id: task.id)) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "square")
+                            .font(.system(size: 12))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 15)
+                        Text(task.title)
+                            .font(.caption)
+                            .lineLimit(1)
+                        Spacer(minLength: 0)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Complete \(task.title)")
+            }
+        }
+    }
+
+    private func sectionHeading(_ title: String, systemImage: String, detail: String?) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: systemImage)
+                .foregroundStyle(Color.accentColor)
+                .widgetAccentable()
+                .accessibilityHidden(true)
+            Text(title)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            if let detail {
+                Text(detail)
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .font(.caption.weight(.semibold))
+        .lineLimit(1)
     }
 }
 

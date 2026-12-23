@@ -11,12 +11,12 @@ A native macOS planner for habit check-ins, daily tasks, and monthly reminders. 
 
 ## What works in the starter
 
-- Today lists daily habits and tasks. Completed tasks appear crossed out for the rest of the day, and open tasks stay visible after their due date.
+- Today lists daily habits and tasks. Completed tasks appear crossed out for the rest of the day, and open tasks stay visible after their due date. A trash icon removes a habit or task. Deleting a habit removes its history, and deleting a task from a monthly reminder skips only that occurrence.
 - History shows month and year heatmaps with a per-habit filter.
-- A monthly rule generates one checkable task per due date starting from the day it is created. If the selected day exceeds the length of a month, the task is due on that month’s last day.
+- A one-time reminder appears as a task on the calendar date you select. A monthly rule generates one checkable task per due date starting from the day it is created. If the selected day exceeds the length of a month, the task is due on that month’s last day.
 - The medium widget shows up to four habits and three open tasks. WidgetKit controls when it refreshes across midnight.
 
-The starter covers monthly recurrence. Notifications, one-off reminders, early visibility, today's priorities, backdated check-ins, and a global shortcut are follow-up features.
+Notifications, early visibility, today's priorities, backdated check-ins, and a global shortcut are follow-up features.
 
 ## Publish to GitHub
 
