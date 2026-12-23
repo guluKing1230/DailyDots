@@ -50,7 +50,12 @@ struct PlannerView: View {
                 Text(writeError).foregroundStyle(.red).padding()
             }
         }
-        .task { reload() }
+        .task {
+            reload()
+            if loadError == nil {
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+        }
         .alert("Delete habit?", isPresented: $showingHabitDeletion, presenting: habitToDelete) { habit in
             Button("Delete", role: .destructive) {
                 update { $0.habits.removeAll { $0.id == habit.id } }
